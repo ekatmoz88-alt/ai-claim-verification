@@ -1,5 +1,8 @@
 """Retry helper used by the API client."""
 import time
+import logging
+
+log = logging.getLogger(__name__)
 
 
 class Retry:
@@ -10,6 +13,7 @@ class Retry:
     def do(self, fn):
         """Run fn, retrying up to `attempts` times on ValueError."""
         last = None
+        log.debug("attempt loop start")
         for _ in range(self.attempts):
             try:
                 return fn()
