@@ -1,37 +1,53 @@
 name: acv/verify
+
 on:
+  push:
+    branches: [main]
   pull_request:
     types: [opened, synchronize, reopened]
+
 permissions:
-  contents: read        # read-only token, no merge, no reviews write
+  contents: read
   pull-requests: read
+
 concurrency:
-  group: acv-${{ github.event.pull_request.number }}
-  cancel-in-place: true
+  group: acv-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
     steps:
-      - name: Checkout PR head (explicit SHA, never github.sha merge commit)
-        uses: actions/checkout@<ZAMENIT-SHA>   # ЗАМЕНИТЬ на pin 40-hex
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
           persist-credentials: false
-          fetch-depth: 0
-      - uses: actions/setup-python@<ZAMENIT-SHA>  # ЗАМЕНИТЬ на pin 40-hex
-        with: {python-version: "3.12"}
-      - run: pip install jsonschema pytest
-      - name: Unit tests (K1-K9, I1-I8)
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install jsonschema pytest
+
+      - name: Unit tests
         run: python3 -m pytest tests -q
+
       - name: Verify report
         run: |
           python3 -m src.verify --in tests/input_pos.json --repo . --offline \
             --out verification/report.json --md verification/report.md
-      - name: Fail on blocking or refuted findings (exit 4 / 1)
+
+      - name: Check publication gate
         if: always()
         run: python3 -m src.verify --gate verification/report.json
-      - uses: actions/upload-artifact@<ZAMENIT-SHA>  # ЗАМЕНИТЬ на pin 40-hex
+
+      - name: Upload report
         if: always()
-        with: {name: acv-report, path: verification/report.*}
+        uses: actions/upload-artifact@v4
+        with:
+          name: acv-report
+          path: verification/report.*
