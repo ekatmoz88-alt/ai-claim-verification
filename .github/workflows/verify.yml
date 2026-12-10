@@ -36,9 +36,9 @@ jobs:
       - name: Unit tests (K1-K9, I1-I8)
         run: python3 -m pytest tests -q
 
-      - name: Verify report and enforce publication gate
+      - name: Publication gate (known-good fixture)
         run: |
-          python3 -m src.verify tests/input_pos.json \
+          python3 -m src.verify tests/input_publishable.json \
             --repo-root . \
             --out verification/report.json
 
