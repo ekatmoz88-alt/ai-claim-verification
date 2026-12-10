@@ -1,0 +1,43 @@
+{
+  "claim_id": "n10_k3_b8_hidden_unknown",
+  "claim": "fixture n10",
+  "claim_type": "fact",
+  "proposed_status": "unconfirmed",
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "type": "web_page",
+      "strength": "U2",
+      "direct": true,
+      "polarity": "supports",
+      "quoted_text": "регламент опубликован",
+      "location": {
+        "kind": "url",
+        "display": "https://example.com/reg",
+        "url": "https://example.com/reg",
+        "retrieved_at": "2026-12-01T10:00:00Z",
+        "quote": "регламент опубликован",
+        "snapshot": {
+          "snapshot_id": "s1",
+          "content_hash": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+          "captured_at": "2026-12-01T10:00:00Z"
+        },
+        "resolved_by": "orchestrator",
+        "validation": {
+          "status": "unavailable",
+          "validated_at": "2026-12-01T10:00:00Z"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "check_result": "not_applicable",
+    "method": "static_read"
+  },
+  "unknown": [
+    {
+      "topic": "содержание регламента",
+      "reason": "страница недоступна при проверке"
+    }
+  ]
+}

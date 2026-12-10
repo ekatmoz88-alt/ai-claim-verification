@@ -1,0 +1,12 @@
+{
+  "claim_id": "n18_na_without_unknown",
+  "claim": "fixture n18",
+  "claim_type": "fact",
+  "proposed_status": "unconfirmed",
+  "evidence": [],
+  "verification": {
+    "check_result": "not_applicable",
+    "method": "static_read"
+  },
+  "unknown": []
+}

@@ -1,0 +1,21 @@
+{
+  "claim_id": "c07_b7",
+  "claim": "fixture c07_b7",
+  "claim_type": "recommendation",
+  "proposed_status": "unconfirmed",
+  "evidence": [],
+  "verification": {
+    "check_result": "not_applicable",
+    "method": "static_read"
+  },
+  "unknown": [
+    {
+      "topic": "применимость к конкретному пациенту",
+      "reason": "требуется специалист"
+    }
+  ],
+  "owner": "kate",
+  "rationale": "источник описывает общий механизм",
+  "disclaimer": "не является медицинской консультацией, требуется подпись специалиста",
+  "reviewer": "dr.smith"
+}

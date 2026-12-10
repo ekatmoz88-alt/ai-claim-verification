@@ -1,0 +1,43 @@
+{
+  "claim_id": "n17_b4_fabricated_path",
+  "claim": "fixture n17",
+  "claim_type": "fact",
+  "proposed_status": "unconfirmed",
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "type": "source_code",
+      "strength": "U1",
+      "direct": true,
+      "polarity": "supports",
+      "quoted_text": "for _ in range(self.attempts):",
+      "location": {
+        "kind": "repo",
+        "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:1-2",
+        "repo": "acme/api",
+        "sha": "1db61386dd73ac190204cafcc35d525848296160",
+        "path": "src/missing.py",
+        "line_start": 1,
+        "line_end": 2,
+        "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+        "line_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "symbol": "nope",
+        "resolved_by": "orchestrator",
+        "validation": {
+          "status": "pending",
+          "validated_at": "1970-01-01T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "check_result": "not_run",
+    "method": "static_read"
+  },
+  "unknown": [
+    {
+      "topic": "x",
+      "reason": "y"
+    }
+  ]
+}

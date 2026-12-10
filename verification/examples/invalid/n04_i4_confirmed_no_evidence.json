@@ -1,0 +1,17 @@
+{
+  "claim_id": "n04_i4_confirmed_no_evidence",
+  "claim": "fixture n04",
+  "claim_type": "fact",
+  "proposed_status": "confirmed",
+  "evidence": [],
+  "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+  },
+  "unknown": [
+    {
+      "topic": "x",
+      "reason": "y"
+    }
+  ]
+}

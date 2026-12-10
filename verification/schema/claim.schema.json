@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekatmoz88-alt.github.io/ai-claim-verification/claim.schema.json",
+  "title": "ACV-METHOD 2.0 — claim record",
+  "type": "object",
+  "required": [
+    "claim_id",
+    "claim",
+    "claim_type",
+    "proposed_status",
+    "evidence",
+    "verification",
+    "unknown"
+  ],
+  "unevaluatedProperties": false,
+  "$defsGate": {
+    "note": "defs are resolved below; keeps the human-readable order"
+  },
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+    },
+    "dtype": {
+      "type": "string",
+      "enum": [
+        "claim",
+        "conflict_decision"
+      ]
+    },
+    "retry_note": {
+      "type": "string"
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_type": {
+      "$ref": "#/$defs/claimType"
+    },
+    "proposed_status": {
+      "$ref": "#/$defs/proposedStatus"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "sample_scope": {
+      "type": "string"
+    },
+    "disclaimer": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "uncertainty": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "verification": {
+      "$ref": "#/$defs/verification"
+    },
+    "unknown": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unknownItem"
+      }
+    },
+    "resolved_unknown": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "claimType": {
+      "type": "string",
+      "enum": [
+        "fact",
+        "assessment",
+        "interpretation",
+        "hypothesis",
+        "recommendation"
+      ]
+    },
+    "proposedStatus": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "refuted",
+        "unconfirmed"
+      ]
+    },
+    "strength": {
+      "type": "string",
+      "enum": [
+        "U1",
+        "U2",
+        "U3",
+        "U4"
+      ]
+    },
+    "checkResult": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "not_run",
+        "not_applicable"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "type",
+        "strength",
+        "direct",
+        "location",
+        "quoted_text"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strength": {
+          "$ref": "#/$defs/strength"
+        },
+        "direct": {
+          "type": "boolean"
+        },
+        "polarity": {
+          "type": "string",
+          "enum": [
+            "supports",
+            "contradicts"
+          ],
+          "default": "supports"
+        },
+        "quoted_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "kind",
+        "resolved_by",
+        "validation"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "repo",
+            "url"
+          ]
+        },
+        "display": {
+          "type": "string"
+        },
+        "resolved_by": {
+          "const": "orchestrator"
+        },
+        "validation": {
+          "$ref": "#/$defs/locValidation"
+        },
+        "anchor_history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchorHistory"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "repo"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "repo",
+              "sha",
+              "path",
+              "line_start",
+              "line_end",
+              "blob_sha",
+              "symbol"
+            ],
+            "properties": {
+              "repo": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+              },
+              "sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^[^/\\s].*$"
+              },
+              "line_start": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "line_end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "line_hash": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "description": "sha256 of normalized line range; required only for kind=repo"
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "permalink": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "url"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "url",
+              "retrieved_at",
+              "quote",
+              "snapshot"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "retrieved_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "snapshot": {
+                "$ref": "#/$defs/snapshot"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "locValidation": {
+      "type": "object",
+      "required": [
+        "status",
+        "validated_at"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "failed",
+            "stale",
+            "pending",
+            "unavailable"
+          ]
+        },
+        "validated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "reanchored_from": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "anchorHistory": {
+      "type": "object",
+      "required": [
+        "previous_sha",
+        "reason",
+        "reanchored_at"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "previous_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "reanchored_from": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "rebase",
+            "semantics_changed",
+            "moved"
+          ]
+        },
+        "reanchored_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "snapshot_id",
+        "content_hash",
+        "captured_at"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "type": "string"
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "hash of the captured snapshot body"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "check_result",
+        "method"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "check_result": {
+          "$ref": "#/$defs/checkResult"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        }
+      }
+    },
+    "conflictDecision": {
+      "type": "object",
+      "required": [
+        "conflict_id",
+        "decision",
+        "resolved_at"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "conflict_id": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolved_by": {
+          "type": "string"
+        },
+        "adr": {
+          "type": "string"
+        },
+        "retained": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unknownItem": {
+      "type": "object",
+      "required": [
+        "topic",
+        "reason"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unavailable_source": {
+          "type": "string"
+        },
+        "next_step": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

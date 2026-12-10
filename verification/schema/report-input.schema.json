@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekatmoz88-alt.github.io/ai-claim-verification/report-input.schema.json",
+  "title": "ACV-METHOD 2.0 — verification input document",
+  "type": "object",
+  "required": [
+    "claims"
+  ],
+  "unevaluatedProperties": false,
+  "properties": {
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "claim.schema.json"
+      }
+    },
+    "conflict_decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "claim.schema.json#/$defs/conflictDecision"
+      }
+    },
+    "strict": {
+      "type": "boolean"
+    }
+  }
+}

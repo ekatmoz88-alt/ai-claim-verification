@@ -1,0 +1,663 @@
+{
+ "claims": [
+  {
+   "claim_id": "n01",
+   "claim": "fixture n01",
+   "claim_type": "fact",
+   "proposed_status": "confirmed",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "not_run",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n02",
+   "claim": "fixture n02",
+   "claim_type": "fact",
+   "proposed_status": "refuted",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": false,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n03",
+   "claim": "fixture n03",
+   "claim_type": "fact",
+   "proposed_status": "confirmed",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "not_run",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n04",
+   "claim": "fixture n04",
+   "claim_type": "fact",
+   "proposed_status": "confirmed",
+   "evidence": [],
+   "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n05",
+   "claim": "fixture n05",
+   "claim_type": "fact",
+   "proposed_status": "unconfirmed",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296161:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296161",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "not_run",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n06",
+   "claim": "fixture n06",
+   "claim_type": "fact",
+   "proposed_status": "unconfirmed",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+   },
+   "unknown": []
+  },
+  {
+   "claim_id": "n07",
+   "claim": "fixture n07",
+   "claim_type": "fact",
+   "proposed_status": "unverified-due-to-error",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n08",
+   "claim": "fixture n08",
+   "claim_type": "fact",
+   "proposed_status": [
+    "confirmed",
+    "refuted"
+   ],
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n09",
+   "claim": "fixture n09",
+   "claim_type": "assessment",
+   "proposed_status": "unconfirmed",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n10",
+   "claim": "fixture n10",
+   "claim_type": "fact",
+   "proposed_status": "unconfirmed",
+   "evidence": [],
+   "verification": {
+    "check_result": "not_applicable",
+    "method": "static_read"
+   },
+   "unknown": []
+  },
+  {
+   "claim_id": "n11",
+   "claim": "fixture n11",
+   "claim_type": "fact",
+   "proposed_status": "unconfirmed",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      },
+      "anchor_history": []
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "not_run",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n12",
+   "claim": "fixture n12",
+   "claim_type": "fact",
+   "proposed_status": "conflicting",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n13",
+   "claim": "fixture n13",
+   "claim_type": "fact",
+   "proposed_status": "unconfirmed",
+   "evidence": [],
+   "verification": {
+    "check_result": "not_run",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n14",
+   "claim": "fixture n14",
+   "claim_type": "fact",
+   "proposed_status": "confirmed",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n15",
+   "claim": "Эта функция гарантирует 100% надёжность",
+   "claim_type": "fact",
+   "proposed_status": "unconfirmed",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "always works",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n16",
+   "claim": "fixture n16",
+   "claim_type": "fact",
+   "proposed_status": "confirmed",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "цитата, которой нет в файле",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/retry.py",
+      "line_start": 10,
+      "line_end": 16,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "Retry.do",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n17",
+   "claim": "fixture n17",
+   "claim_type": "fact",
+   "proposed_status": "unconfirmed",
+   "evidence": [
+    {
+     "evidence_id": "e1",
+     "type": "source_code",
+     "strength": "U1",
+     "direct": true,
+     "polarity": "supports",
+     "quoted_text": "for _ in range(self.attempts):",
+     "location": {
+      "kind": "repo",
+      "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:1-2",
+      "repo": "acme/api",
+      "sha": "1db61386dd73ac190204cafcc35d525848296160",
+      "path": "src/missing.py",
+      "line_start": 1,
+      "line_end": 2,
+      "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+      "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+      "symbol": "nope",
+      "resolved_by": "orchestrator",
+      "validation": {
+       "status": "pending",
+       "validated_at": "1970-01-01T00:00:00Z"
+      }
+     }
+    }
+   ],
+   "verification": {
+    "check_result": "not_run",
+    "method": "static_read"
+   },
+   "unknown": [
+    {
+     "topic": "x",
+     "reason": "y"
+    }
+   ]
+  },
+  {
+   "claim_id": "n18",
+   "claim": "fixture n18",
+   "claim_type": "fact",
+   "proposed_status": "unconfirmed",
+   "evidence": [],
+   "verification": {
+    "check_result": "not_applicable",
+    "method": "static_read"
+   },
+   "unknown": []
+  }
+ ]
+}

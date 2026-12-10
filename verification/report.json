@@ -1,0 +1,430 @@
+{
+  "method": "ACV-METHOD 2.0",
+  "generated_at": "2026-12-10T06:15:57.661715+00:00",
+  "strict": false,
+  "claims": [
+    {
+      "claim_id": "c01_confirmed",
+      "claim": "Retry.do повторяет вызов fn при ValueError до трёх раз",
+      "claim_type": "fact",
+      "proposed_status": "confirmed",
+      "evidence": [
+        {
+          "evidence_id": "e1",
+          "type": "source_code",
+          "strength": "U1",
+          "direct": true,
+          "polarity": "supports",
+          "quoted_text": "for _ in range(self.attempts):",
+          "location": {
+            "kind": "repo",
+            "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+            "repo": "acme/api",
+            "sha": "1db61386dd73ac190204cafcc35d525848296160",
+            "path": "src/retry.py",
+            "line_start": 10,
+            "line_end": 16,
+            "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+            "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+            "symbol": "Retry.do",
+            "resolved_by": "orchestrator",
+            "validation": {
+              "status": "ok",
+              "validated_at": "2026-12-10T06:15:44.510375+00:00",
+              "checks": [
+                "sha",
+                "blob_sha",
+                "lines",
+                "line_hash"
+              ]
+            },
+            "quoted_text": "for _ in range(self.attempts):"
+          }
+        }
+      ],
+      "verification": {
+        "check_result": "passed",
+        "method": "static_read",
+        "command": "git show 1db61386dd73ac190204cafcc35d525848296160:src/retry.py"
+      },
+      "unknown": [
+        {
+          "topic": "поведение при других типах исключений",
+          "reason": "в коде обрабатывается только ValueError"
+        }
+      ],
+      "schema_valid": true,
+      "verification_status": "confirmed",
+      "policy_flags": [],
+      "publication_allowed": true
+    },
+    {
+      "claim_id": "c02_refuted",
+      "claim": "fixture c02_refuted",
+      "claim_type": "fact",
+      "proposed_status": "refuted",
+      "evidence": [
+        {
+          "evidence_id": "e1",
+          "type": "source_code",
+          "strength": "U1",
+          "direct": true,
+          "polarity": "contradicts",
+          "quoted_text": "TIMEOUT_SECONDS = 30",
+          "location": {
+            "kind": "repo",
+            "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/config.py:1-1",
+            "repo": "acme/api",
+            "sha": "1db61386dd73ac190204cafcc35d525848296160",
+            "path": "src/config.py",
+            "line_start": 1,
+            "line_end": 1,
+            "blob_sha": "429cdfd1f781dafd415902fb67a3c2f18ad20346",
+            "line_hash": "sha256:0298137972dd7d36167ebdd17db1f947ab4ab94c7f4da528ebf4935880a4df9f",
+            "symbol": "TIMEOUT_SECONDS",
+            "resolved_by": "orchestrator",
+            "validation": {
+              "status": "ok",
+              "validated_at": "2026-12-10T06:15:48.142861+00:00",
+              "checks": [
+                "sha",
+                "blob_sha",
+                "lines",
+                "line_hash"
+              ]
+            },
+            "quoted_text": "TIMEOUT_SECONDS = 30"
+          }
+        }
+      ],
+      "verification": {
+        "check_result": "passed",
+        "method": "static_read"
+      },
+      "unknown": [
+        {
+          "topic": "контекст использования константы",
+          "reason": "нет данных о месте чтения"
+        }
+      ],
+      "schema_valid": true,
+      "verification_status": "refuted",
+      "policy_flags": [],
+      "publication_allowed": true
+    },
+    {
+      "claim_id": "c03_unconfirmed",
+      "claim": "fixture c03_unconfirmed",
+      "claim_type": "fact",
+      "proposed_status": "unconfirmed",
+      "evidence": [],
+      "verification": {
+        "check_result": "not_run",
+        "method": "static_read"
+      },
+      "unknown": [
+        {
+          "topic": "наличие теста на retry",
+          "reason": "тесты не подключены к прогону",
+          "unavailable_source": "tests/"
+        }
+      ],
+      "schema_valid": true,
+      "verification_status": "unconfirmed",
+      "policy_flags": [],
+      "publication_allowed": true
+    },
+    {
+      "claim_id": "c04_recommendation",
+      "claim": "fixture c04_recommendation",
+      "claim_type": "recommendation",
+      "proposed_status": "unconfirmed",
+      "evidence": [],
+      "verification": {
+        "check_result": "not_applicable",
+        "method": "static_read"
+      },
+      "unknown": [
+        {
+          "topic": "нагрузочные характеристики",
+          "reason": "рекомендация не проверяема машиной"
+        }
+      ],
+      "owner": "kate",
+      "rationale": "снижение числа каскадных ошибок",
+      "schema_valid": true,
+      "verification_status": "unconfirmed",
+      "policy_flags": [],
+      "publication_allowed": true
+    },
+    {
+      "claim_id": "c05_hypothesis",
+      "claim": "fixture c05_hypothesis",
+      "claim_type": "hypothesis",
+      "proposed_status": "unconfirmed",
+      "evidence": [
+        {
+          "evidence_id": "e1",
+          "type": "source_code",
+          "strength": "U3",
+          "direct": false,
+          "polarity": "supports",
+          "quoted_text": "for _ in range(self.attempts):",
+          "location": {
+            "kind": "url",
+            "display": "https://example.com/post",
+            "resolved_by": "orchestrator",
+            "validation": {
+              "status": "pending",
+              "validated_at": "1970-01-01T00:00:00Z",
+              "note": "offline mode: external source not fetched"
+            },
+            "url": "https://example.com/post",
+            "retrieved_at": "2026-12-01T10:00:00Z",
+            "quote": "retries help",
+            "snapshot": {
+              "snapshot_id": "snap-1",
+              "content_hash": "sha256:abababababababababababababababababababababababababababababababab",
+              "captured_at": "2026-12-01T10:00:00Z"
+            }
+          }
+        }
+      ],
+      "verification": {
+        "check_result": "not_applicable",
+        "method": "static_read"
+      },
+      "unknown": [
+        {
+          "topic": "воспроизведение гипотезы",
+          "reason": "нет экспериментальной установки"
+        }
+      ],
+      "schema_valid": true,
+      "verification_status": "unconfirmed",
+      "policy_flags": [],
+      "publication_allowed": true
+    },
+    {
+      "claim_id": "c06_remediation",
+      "claim": "fixture c06_remediation",
+      "claim_type": "assessment",
+      "proposed_status": "unconfirmed",
+      "evidence": [
+        {
+          "evidence_id": "e1",
+          "type": "source_code",
+          "strength": "U1",
+          "direct": true,
+          "polarity": "supports",
+          "quoted_text": "for _ in range(self.attempts):",
+          "location": {
+            "kind": "repo",
+            "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/retry.py:10-16",
+            "repo": "acme/api",
+            "sha": "1db61386dd73ac190204cafcc35d525848296160",
+            "path": "src/retry.py",
+            "line_start": 10,
+            "line_end": 16,
+            "blob_sha": "48205cf14d0c1ef81f3cbb6a23dd8f63571ac025",
+            "line_hash": "sha256:197600e916a343a06af21234bd25867fdff62042caf50888679adabaad7ec41e",
+            "symbol": "Retry.do",
+            "resolved_by": "orchestrator",
+            "validation": {
+              "status": "ok",
+              "validated_at": "2026-12-10T06:15:51.437566+00:00",
+              "checks": [
+                "sha",
+                "blob_sha",
+                "lines",
+                "line_hash"
+              ]
+            },
+            "quoted_text": "for _ in range(self.attempts):"
+          }
+        }
+      ],
+      "verification": {
+        "check_result": "passed",
+        "method": "static_read"
+      },
+      "unknown": [
+        {
+          "topic": "репрезентативность выборки",
+          "reason": "один модуль"
+        }
+      ],
+      "confidence": 0.6,
+      "sample_scope": "src/retry.py, 1 модуль",
+      "schema_valid": true,
+      "verification_status": "unconfirmed",
+      "policy_flags": [],
+      "publication_allowed": true
+    },
+    {
+      "claim_id": "c07_b7",
+      "claim": "fixture c07_b7",
+      "claim_type": "recommendation",
+      "proposed_status": "unconfirmed",
+      "evidence": [],
+      "verification": {
+        "check_result": "not_applicable",
+        "method": "static_read"
+      },
+      "unknown": [
+        {
+          "topic": "применимость к конкретному пациенту",
+          "reason": "требуется специалист"
+        }
+      ],
+      "owner": "kate",
+      "rationale": "источник описывает общий механизм",
+      "disclaimer": "не является медицинской консультацией, требуется подпись специалиста",
+      "reviewer": "dr.smith",
+      "schema_valid": true,
+      "verification_status": "unconfirmed",
+      "policy_flags": [],
+      "publication_allowed": true
+    },
+    {
+      "claim_id": "c08_stale",
+      "claim": "fixture c08_stale",
+      "claim_type": "fact",
+      "proposed_status": "unconfirmed",
+      "evidence": [
+        {
+          "evidence_id": "e1",
+          "type": "source_code",
+          "strength": "U1",
+          "direct": true,
+          "polarity": "supports",
+          "quoted_text": "last = None",
+          "location": {
+            "kind": "repo",
+            "display": "acme/api@4b3d216e84b85beb97d097400122b3df5813d9cf:src/retry.py:13-19",
+            "repo": "acme/api",
+            "sha": "4b3d216e84b85beb97d097400122b3df5813d9cf",
+            "path": "src/retry.py",
+            "line_start": 15,
+            "line_end": 15,
+            "blob_sha": "b1cfea6c484beb2676b80775af865f967cf6a6e4",
+            "line_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "symbol": "Retry.do",
+            "resolved_by": "orchestrator",
+            "validation": {
+              "status": "stale",
+              "validated_at": "1970-01-01T00:00:00Z",
+              "note": "line_hash mismatch: semantics may have changed",
+              "checks": [
+                "sha",
+                "blob_sha",
+                "lines"
+              ]
+            },
+            "quoted_text": "last = None"
+          }
+        }
+      ],
+      "verification": {
+        "check_result": "not_run",
+        "method": "static_read"
+      },
+      "unknown": [
+        {
+          "topic": "сохранилась ли семантика после изменения файла",
+          "reason": "якорь пересчитывается оркестратором"
+        },
+        {
+          "topic": "якорь изменился",
+          "reason": "line_hash mismatch: semantics may have changed"
+        }
+      ],
+      "schema_valid": true,
+      "verification_status": "unconfirmed",
+      "policy_flags": [],
+      "publication_allowed": true
+    },
+    {
+      "claim_id": "c09_anchor_history",
+      "claim": "fixture c09_anchor_history",
+      "claim_type": "fact",
+      "proposed_status": "unconfirmed",
+      "evidence": [
+        {
+          "evidence_id": "e1",
+          "type": "source_code",
+          "strength": "U1",
+          "direct": true,
+          "polarity": "supports",
+          "quoted_text": "for _ in range(self.attempts):",
+          "location": {
+            "kind": "repo",
+            "display": "acme/api@4b3d216e84b85beb97d097400122b3df5813d9cf:src/retry.py:13-19",
+            "repo": "acme/api",
+            "sha": "4b3d216e84b85beb97d097400122b3df5813d9cf",
+            "path": "src/retry.py",
+            "line_start": 13,
+            "line_end": 19,
+            "blob_sha": "b1cfea6c484beb2676b80775af865f967cf6a6e4",
+            "line_hash": "sha256:8077984520725066fb8366174f823141c4b39b27a3e3d8191d30070c7bc04230",
+            "symbol": "Retry.do",
+            "resolved_by": "orchestrator",
+            "validation": {
+              "status": "stale",
+              "validated_at": "1970-01-01T00:00:00Z",
+              "note": "line_hash mismatch: semantics may have changed",
+              "checks": [
+                "sha",
+                "blob_sha",
+                "lines"
+              ]
+            },
+            "anchor_history": [
+              {
+                "previous_sha": "1db61386dd73ac190204cafcc35d525848296160",
+                "reason": "rebase",
+                "reanchored_at": "2026-12-02T09:00:00Z"
+              }
+            ],
+            "quoted_text": "for _ in range(self.attempts):"
+          }
+        }
+      ],
+      "verification": {
+        "check_result": "passed",
+        "method": "static_read"
+      },
+      "unknown": [
+        {
+          "topic": "поведение при таймауте",
+          "reason": "не покрыто кодом"
+        },
+        {
+          "topic": "якорь изменился",
+          "reason": "line_hash mismatch: semantics may have changed"
+        }
+      ],
+      "schema_valid": true,
+      "verification_status": "unconfirmed",
+      "policy_flags": [],
+      "publication_allowed": true
+    }
+  ],
+  "schema_errors": [],
+  "k7_claim_count": {
+    "input": 9,
+    "output": 9,
+    "passed": true
+  },
+  "summary": {
+    "counts": {
+      "conflicting": 0,
+      "refuted": 1,
+      "unconfirmed": 7,
+      "confirmed": 1
+    },
+    "blocking": [],
+    "exit_code": 1,
+    "reason": "refuted claim(s)"
+  }
+}

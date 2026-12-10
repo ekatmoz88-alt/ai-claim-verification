@@ -1,0 +1,43 @@
+{
+  "claim_id": "c05_hypothesis",
+  "claim": "fixture c05_hypothesis",
+  "claim_type": "hypothesis",
+  "proposed_status": "unconfirmed",
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "type": "source_code",
+      "strength": "U3",
+      "direct": false,
+      "polarity": "supports",
+      "quoted_text": "for _ in range(self.attempts):",
+      "location": {
+        "kind": "url",
+        "display": "https://example.com/post",
+        "resolved_by": "orchestrator",
+        "validation": {
+          "status": "pending",
+          "validated_at": "1970-01-01T00:00:00Z"
+        },
+        "url": "https://example.com/post",
+        "retrieved_at": "2026-12-01T10:00:00Z",
+        "quote": "retries help",
+        "snapshot": {
+          "snapshot_id": "snap-1",
+          "content_hash": "sha256:abababababababababababababababababababababababababababababababab",
+          "captured_at": "2026-12-01T10:00:00Z"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "check_result": "not_applicable",
+    "method": "static_read"
+  },
+  "unknown": [
+    {
+      "topic": "воспроизведение гипотезы",
+      "reason": "нет экспериментальной установки"
+    }
+  ]
+}

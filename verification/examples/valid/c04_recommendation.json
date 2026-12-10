@@ -1,0 +1,19 @@
+{
+  "claim_id": "c04_recommendation",
+  "claim": "fixture c04_recommendation",
+  "claim_type": "recommendation",
+  "proposed_status": "unconfirmed",
+  "evidence": [],
+  "verification": {
+    "check_result": "not_applicable",
+    "method": "static_read"
+  },
+  "unknown": [
+    {
+      "topic": "нагрузочные характеристики",
+      "reason": "рекомендация не проверяема машиной"
+    }
+  ],
+  "owner": "kate",
+  "rationale": "снижение числа каскадных ошибок"
+}

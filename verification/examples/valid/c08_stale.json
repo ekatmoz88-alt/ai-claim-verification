@@ -1,0 +1,43 @@
+{
+  "claim_id": "c08_stale",
+  "claim": "fixture c08_stale",
+  "claim_type": "fact",
+  "proposed_status": "unconfirmed",
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "type": "source_code",
+      "strength": "U1",
+      "direct": true,
+      "polarity": "supports",
+      "quoted_text": "last = None",
+      "location": {
+        "kind": "repo",
+        "display": "acme/api@4b3d216e84b85beb97d097400122b3df5813d9cf:src/retry.py:13-19",
+        "repo": "acme/api",
+        "sha": "4b3d216e84b85beb97d097400122b3df5813d9cf",
+        "path": "src/retry.py",
+        "line_start": 15,
+        "line_end": 15,
+        "blob_sha": "b1cfea6c484beb2676b80775af865f967cf6a6e4",
+        "line_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "symbol": "Retry.do",
+        "resolved_by": "orchestrator",
+        "validation": {
+          "status": "pending",
+          "validated_at": "1970-01-01T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "check_result": "not_run",
+    "method": "static_read"
+  },
+  "unknown": [
+    {
+      "topic": "сохранилась ли семантика после изменения файла",
+      "reason": "якорь пересчитывается оркестратором"
+    }
+  ]
+}

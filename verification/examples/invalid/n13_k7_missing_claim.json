@@ -1,0 +1,17 @@
+{
+  "claim_id": "n13_k7_missing_claim",
+  "claim": "fixture n13",
+  "claim_type": "fact",
+  "proposed_status": "unconfirmed",
+  "evidence": [],
+  "verification": {
+    "check_result": "not_run",
+    "method": "static_read"
+  },
+  "unknown": [
+    {
+      "topic": "x",
+      "reason": "y"
+    }
+  ]
+}

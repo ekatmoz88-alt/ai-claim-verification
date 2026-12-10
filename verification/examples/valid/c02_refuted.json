@@ -1,0 +1,43 @@
+{
+  "claim_id": "c02_refuted",
+  "claim": "fixture c02_refuted",
+  "claim_type": "fact",
+  "proposed_status": "refuted",
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "type": "source_code",
+      "strength": "U1",
+      "direct": true,
+      "polarity": "contradicts",
+      "quoted_text": "TIMEOUT_SECONDS = 30",
+      "location": {
+        "kind": "repo",
+        "display": "acme/api@1db61386dd73ac190204cafcc35d525848296160:src/config.py:1-1",
+        "repo": "acme/api",
+        "sha": "1db61386dd73ac190204cafcc35d525848296160",
+        "path": "src/config.py",
+        "line_start": 1,
+        "line_end": 1,
+        "blob_sha": "429cdfd1f781dafd415902fb67a3c2f18ad20346",
+        "line_hash": "sha256:0298137972dd7d36167ebdd17db1f947ab4ab94c7f4da528ebf4935880a4df9f",
+        "symbol": "TIMEOUT_SECONDS",
+        "resolved_by": "orchestrator",
+        "validation": {
+          "status": "pending",
+          "validated_at": "1970-01-01T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "check_result": "passed",
+    "method": "static_read"
+  },
+  "unknown": [
+    {
+      "topic": "контекст использования константы",
+      "reason": "нет данных о месте чтения"
+    }
+  ]
+}

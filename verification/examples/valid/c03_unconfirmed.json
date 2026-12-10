@@ -1,0 +1,18 @@
+{
+  "claim_id": "c03_unconfirmed",
+  "claim": "fixture c03_unconfirmed",
+  "claim_type": "fact",
+  "proposed_status": "unconfirmed",
+  "evidence": [],
+  "verification": {
+    "check_result": "not_run",
+    "method": "static_read"
+  },
+  "unknown": [
+    {
+      "topic": "наличие теста на retry",
+      "reason": "тесты не подключены к прогону",
+      "unavailable_source": "tests/"
+    }
+  ]
+}
