@@ -1,31 +1,31 @@
 name: acv/verify
 
 on:
-  push:
-    branches: [main]
   pull_request:
     types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
   pull-requests: read
 
 concurrency:
-  group: acv-${{ github.workflow }}-${{ github.ref }}
+  group: acv-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
 
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,21 +33,18 @@ jobs:
       - name: Install dependencies
         run: pip install jsonschema pytest
 
-      - name: Unit tests
+      - name: Unit tests (K1-K9, I1-I8)
         run: python3 -m pytest tests -q
 
-      - name: Verify report
+      - name: Verify report and enforce publication gate
         run: |
-          python3 -m src.verify --in tests/input_pos.json --repo . --offline \
-            --out verification/report.json --md verification/report.md
+          python3 -m src.verify tests/input_pos.json \
+            --repo-root . \
+            --out verification/report.json
 
-      - name: Check publication gate
-        if: always()
-        run: python3 -m src.verify --gate verification/report.json
-
-      - name: Upload report
+      - name: Upload verification report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: acv-report
-          path: verification/report.*
+          path: verification/report.json
