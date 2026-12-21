@@ -68,20 +68,24 @@ def check_axes(c: dict, flags: list) -> None:
 
 
 def check_k3(c: dict, flags: list) -> None:
-    """B8: unavailable sources must be preserved in unknown[]."""
+    """B8: every unavailable URL must be preserved in unknown[]."""
     declared = {
         u.get("unavailable_source")
         for u in c.get("unknown", [])
         if u.get("unavailable_source")
     }
+
     for e in c.get("evidence", []):
         loc = e.get("location") or {}
         if (
             loc.get("kind") == "url"
             and loc.get("validation", {}).get("status") == "unavailable"
-            and not declared
         ):
-            flags.append("B8")
+            url = loc.get("url")
+            if not url or url not in declared:
+                flags.append("B8")
+                break
+
     for u in c.get("unknown", []):
         if u.get("unavailable_source") and not u.get("reason"):
             flags.append("B8")
@@ -234,9 +238,9 @@ def validate_anchor(loc: dict, repo_root: Path | None, offline: bool) -> dict:
         v.update(status="stale", note="line_hash mismatch: semantics may have changed")
         return {**loc, "validation": {**v, "checks": checks}}
     checks.append("line_hash")
-    body_txt = "\n".join(body)
+    seg_txt = "\n".join(body[loc["line_start"] - 1:loc["line_end"]])
     quoted = loc.get("quoted_text") or ""
-    if quoted and quoted.strip() not in body_txt:
+    if quoted and quoted.strip() not in seg_txt:
         v["status"] = "failed"; v["note"] = "quoted_text not found in anchored range"
         return {**loc, "validation": {**v, "checks": checks}}
     v.update(status="ok", validated_at=dt.datetime.now(dt.timezone.utc).isoformat(), checks=checks)
@@ -280,6 +284,7 @@ def verify_document(doc: dict, repo_root: Path | None = None, offline: bool = Tr
             elif ls_ == "stale":
                 c["proposed_status"] = "unconfirmed"
                 c.setdefault("unknown", []).append({"topic": "якорь изменился", "reason": e["location"]["validation"].get("note", "stale")})
+        check_k3(c, flags)
         check_axes(c, flags)
         check_k4(c, flags)
         check_k5(c, doc.get("conflict_decisions", []), flags)
