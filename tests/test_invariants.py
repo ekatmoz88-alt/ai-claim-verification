@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from src.verify import verify_document, BLOCKING
+from src.verify import verify_document, validate_anchor, BLOCKING
 from tests.fixtures_index import EX, load  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -186,3 +186,59 @@ def test_anchor_validation_is_live_not_decorative():
     r = rec(run(["c08_stale"]), "c08_stale")
     assert r["evidence"][0]["location"]["validation"]["status"] == "stale"
     assert r["verification_status"] == "unconfirmed"
+
+
+def test_anchor_quote_must_be_inside_line_range(tmp_path):
+    """quoted_text must occur inside the declared line range."""
+    import hashlib
+    import subprocess
+
+    repo = tmp_path
+    subprocess.run(["git", "init"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "config", "user.email", "test@example.com"],
+        cwd=repo, check=True
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "Test"],
+        cwd=repo, check=True
+    )
+
+    source = repo / "sample.txt"
+    source.write_text("Первая строка\nДокумент проверен\nТретья строка\n")
+    subprocess.run(["git", "add", "sample.txt"], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-m", "fixture"], cwd=repo,
+                   check=True, capture_output=True)
+
+    sha = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=repo,
+        check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+    blob_sha = subprocess.run(
+        ["git", "rev-parse", f"HEAD:sample.txt"], cwd=repo,
+        check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+    line_hash = "sha256:" + hashlib.sha256(
+        "Первая строка".encode()
+    ).hexdigest()
+
+    location = {
+        "kind": "repo",
+        "sha": sha,
+        "path": "sample.txt",
+        "blob_sha": blob_sha,
+        "line_start": 1,
+        "line_end": 1,
+        "line_hash": line_hash,
+        "quoted_text": "Документ проверен",
+        "validation": {"status": "pending", "checks": []},
+    }
+
+    result = validate_anchor(location, repo, offline=True)
+
+    assert result["validation"]["status"] == "failed"
+    assert result["validation"]["note"] == (
+        "quoted_text not found in anchored range"
+    )
