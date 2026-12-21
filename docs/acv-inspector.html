@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACV-METHOD 2.0 — Verification Inspector</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #111827;
+  --panel: #1f2937;
+  --border: #374151;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --green: #34d399;
+  --red: #f87171;
+  --yellow: #fbbf24;
+  --blue: #60a5fa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 system-ui, sans-serif;
+}
+main { max-width: 1200px; margin: auto; }
+h1, h2, h3 { line-height: 1.3; }
+h1 { font-size: 25px; }
+h2 { font-size: 19px; margin-top: 28px; }
+h3 { font-size: 15px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin: 14px 0;
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.metric { font-size: 25px; font-weight: 700; }
+.muted { color: var(--muted); }
+.ok { color: var(--green); }
+.bad { color: var(--red); }
+.warn { color: var(--yellow); }
+.info { color: var(--blue); }
+input, button {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--blue); }
+.claim {
+  border-left: 4px solid var(--border);
+  margin: 12px 0;
+}
+.claim.confirmed { border-left-color: var(--green); }
+.claim.refuted { border-left-color: var(--red); }
+.claim.unconfirmed { border-left-color: var(--yellow); }
+.claim.conflicting { border-left-color: #c084fc; }
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 6px;
+}
+code { overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; }
+td, th {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+details { margin-top: 12px; }
+label { display: block; margin: 12px 0; }
+#status { margin: 12px 0; }
+footer { margin-top: 30px; color: var(--muted); }
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  .panel { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>ACV-METHOD 2.0</h1>
+  <p class="muted">AI Claim Verification — Report Inspector</p>
+</header>
+
+<section class="panel">
+  <h2>Load verification report</h2>
+  <label for="reportFile">Select JSON report</label>
+  <input id="reportFile" type="file" accept=".json,application/json">
+  <p id="status" role="status" aria-live="polite">
+    Waiting for a verification report.
+  </p>
+</section>
+
+<div id="report" hidden>
+  <section class="grid" id="metrics"></section>
+
+  <section class="panel">
+    <h2>Verification summary</h2>
+    <div id="summary"></div>
+  </section>
+
+  <section class="panel">
+    <h2>K7 — Claim integrity</h2>
+    <div id="k7"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Schema errors</h2>
+    <div id="schemaErrors"></div>
+  </section>
+
+  <section>
+    <h2>Claims</h2>
+    <div id="claims"></div>
+  </section>
+</div>
+
+<footer>
+  ACV Inspector is a read-only visualization.
+  Verification decisions are produced by the ACV orchestrator.
+</footer>
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) {
+    node.textContent = String(text);
+  }
+  if (className) node.className = className;
+  return node;
+}
+
+function section(title, content) {
+  const box = element("details");
+  box.appendChild(element("summary", title));
+  const body = element("div");
+  body.appendChild(content);
+  box.appendChild(body);
+  return box;
+}
+
+function renderList(items) {
+  const list = element("ul");
+  for (const item of items || []) {
+    const li = element("li");
+    if (typeof item === "object" && item !== null) {
+      li.textContent = [
+        item.topic || "",
+        item.reason || "",
+        item.unavailable_source || ""
+      ].filter(Boolean).join(" — ");
+    } else {
+      li.textContent = String(item);
+    }
+    list.appendChild(li);
+  }
+  return list;
+}
+
+function renderEvidence(evidence) {
+  const container = element("div");
+
+  if (!evidence || evidence.length === 0) {
+    container.appendChild(element("p", "No evidence recorded.", "warn"));
+    return container;
+  }
+
+  for (const item of evidence) {
+    const card = element("div", undefined, "panel");
+    card.appendChild(element("h3", item.evidence_id || "Evidence"));
+    card.appendChild(element("p", "Type: " + (item.type || "unknown")));
+    card.appendChild(element("p", "Strength: " + (item.strength || "unknown")));
+    card.appendChild(element("p", "Direct: " + String(item.direct)));
+    card.appendChild(element("p", "Polarity: " + (item.polarity || "unknown")));
+    card.appendChild(element("pre", item.quoted_text || "No quotation"));
+
+    const loc = item.location || {};
+    const validation = loc.validation || {};
+
+    card.appendChild(element("p", "Location: " + (loc.display || loc.url || "unknown")));
+    card.appendChild(element("p",
+      "Anchor status: " + (validation.status || "unknown"),
+      validation.status === "ok" ? "ok" :
+      validation.status === "stale" || validation.status === "failed"
+        ? "bad" : "warn"
+    ));
+
+    if (validation.note) {
+      card.appendChild(element("p", validation.note, "muted"));
+    }
+
+    const history = loc.anchor_history || [];
+    if (history.length) {
+      card.appendChild(element("h3", "Anchor history"));
+      const table = element("table");
+      for (const entry of history) {
+        const row = element("tr");
+        for (const value of [
+          entry.previous_sha,
+          entry.reason,
+          entry.reanchored_at
+        ]) {
+          row.appendChild(element("td", value || "unknown"));
+        }
+        table.appendChild(row);
+      }
+      card.appendChild(table);
+    }
+
+    container.appendChild(card);
+  }
+  return container;
+}
+
+function renderClaim(claim) {
+  const status = claim.verification_status || "unknown";
+  const card = element("article", undefined, "panel claim " + status);
+
+  card.appendChild(element("h3",
+    (claim.claim_id || "Unknown ID") + " — " + status.toUpperCase()
+  ));
+  card.appendChild(element("p", claim.claim || "No claim text"));
+
+  card.appendChild(element("p",
+    "Proposed status: " + (claim.proposed_status || "unknown")
+  ));
+  card.appendChild(element("p",
+    "Verification status: " + status
+  ));
+  card.appendChild(element("p",
+    "Check result: " + ((claim.verification || {}).check_result || "unknown")
+  ));
+  card.appendChild(element("p",
+    "Publication allowed: " + String(claim.publication_allowed)
+  ));
+
+  card.appendChild(element("h3", "Policy flags"));
+  card.appendChild(renderList(claim.policy_flags || []));
+
+  card.appendChild(section("Evidence", renderEvidence(claim.evidence)));
+  card.appendChild(section("Unknown", renderList(claim.unknown || [])));
+
+  card.appendChild(section(
+    "Additional claim data",
+    element("pre", JSON.stringify({
+      claim_type: claim.claim_type,
+      confidence: claim.confidence,
+      sample_scope: claim.sample_scope,
+      schema_valid: claim.schema_valid
+    }, null, 2))
+  ));
+
+  return card;
+}
+
+function renderReport(report) {
+  if (!report || typeof report !== "object" ||
+      !Array.isArray(report.claims) ||
+      !report.summary ||
+      typeof report.summary !== "object") {
+    throw new Error("Invalid ACV report: expected claims[] and summary{}.");
+  }
+
+  const summary = report.summary;
+  const counts = summary.counts || {};
+
+  $("metrics").replaceChildren();
+  const metrics = [
+    ["Exit code", summary.exit_code],
+    ["Claims", report.claims.length],
+    ["Blocking flags", (summary.blocking || []).length],
+    ["Schema errors", (report.schema_errors || []).length]
+  ];
+
+  for (const [label, value] of metrics) {
+    const box = element("div", undefined, "panel");
+    box.appendChild(element("div", label, "muted"));
+    box.appendChild(element("div", value, "metric"));
+    $("metrics").appendChild(box);
+  }
+
+  $("summary").replaceChildren();
+  $("summary").appendChild(element("p", "Method: " + (report.method || "unknown")));
+  $("summary").appendChild(element("p", "Generated: " + (report.generated_at || "unknown")));
+  $("summary").appendChild(element("p", "Reason: " + (summary.reason || "unknown")));
+  $("summary").appendChild(element("p",
+    "Publication decision: " +
+    ((summary.blocking || []).length ? "BLOCKED" : "See individual claims")
+  ));
+
+  $("summary").appendChild(element("h3", "Status counts"));
+  $("summary").appendChild(element("pre", JSON.stringify(counts, null, 2)));
+  $("summary").appendChild(element("h3", "Blocking flags"));
+  $("summary").appendChild(renderList(summary.blocking || []));
+
+  $("k7").replaceChildren();
+  const k7 = report.k7_claim_count || {};
+  $("k7").appendChild(element("p",
+    "Input: " + (k7.input ?? "unknown") +
+    " | Output: " + (k7.output ?? "unknown")
+  ));
+  $("k7").appendChild(element("p",
+    "Integrity: " + String(k7.passed),
+    k7.passed === true ? "ok" : "bad"
+  ));
+
+  $("schemaErrors").replaceChildren();
+  $("schemaErrors").appendChild(renderList(report.schema_errors || []));
+
+  $("claims").replaceChildren();
+  for (const claim of report.claims) {
+    $("claims").appendChild(renderClaim(claim));
+  }
+
+  $("report").hidden = false;
+}
+
+$("reportFile").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+    const report = JSON.parse(text);
+    renderReport(report);
+    $("status").textContent = "Report loaded successfully.";
+    $("status").className = "ok";
+  } catch (error) {
+    $("report").hidden = true;
+    $("status").textContent = "Could not load report: " + error.message;
+    $("status").className = "bad";
+  }
+});
+</script>
+</body>
+</html>
